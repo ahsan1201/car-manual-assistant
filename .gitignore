@@ -1,0 +1,42 @@
+# --- Private or copyrighted: must never be committed ---
+
+# The manual, the text extracted from it, the Chroma folder and the SQLite file
+# all live under data/, so the whole folder is ignored.
+/data/
+
+# Safety net in case one of those files ends up somewhere else
+*.pdf
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+chroma/
+
+# Passwords, email address and car details
+.env
+.env.*
+!.env.example
+car_profile.json
+car_profile.toml
+car_profile.yaml
+
+# Logs can contain questions, answers and email addresses
+logs/
+*.log
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# --- Tools and editors ---
+.streamlit/secrets.toml
+.claude/settings.local.json
+.vscode/
+.idea/
+Thumbs.db
