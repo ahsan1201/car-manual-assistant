@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "car-manual-assistant"
+version = "0.1.0"
+description = "Ask your car manual questions, using a model that runs on your own laptop"
+requires-python = ">=3.11"
+dependencies = ["ollama>=0.6,<0.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ollama: needs a running Ollama server with the models downloaded"]

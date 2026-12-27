@@ -1,0 +1,16 @@
+# Every setting we might tune lives here, so experiments never need code changes.
+
+[ollama]
+host = "http://localhost:11434"
+chat_model = "llama3.1:8b"         # if too slow, change to "llama3.2:3b"
+embed_model = "nomic-embed-text"
+temperature = 0.0                  # 0 = always pick the likeliest next token
+context_tokens = 4096              # space shared by the prompt and the answer
+
+[chunking]                         # used from milestone 2
+chunk_tokens = 400
+overlap_tokens = 50
+
+[search]                           # used from milestone 3
+top_k = 5
+min_score = 0.5                    # starting guess, to be tuned on real scores
