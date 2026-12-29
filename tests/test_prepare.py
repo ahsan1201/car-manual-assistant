@@ -54,6 +54,17 @@ def test_changed_chunk_is_replaced_and_the_rest_is_kept(collection):
     assert sorted(collection.get()["documents"]) == ["a", "b, edited"]
 
 
+def test_moved_chunk_gets_its_new_position_without_embedding(collection):
+    embed = FakeEmbedder()
+    sync_chunks(collection, [chunk("b")], embed)
+    result = sync_chunks(collection, [chunk("a"), chunk("b")], embed)
+    assert result.unchanged == 1
+    assert embed.seen == ["Tires\nb", "Tires\na"]
+    rows = collection.get()
+    positions = dict(zip(rows["documents"], (meta["position"] for meta in rows["metadatas"])))
+    assert positions == {"a": 0, "b": 1}
+
+
 def test_page_and_section_are_stored(collection):
     sync_chunks(collection, [chunk("a", page=7)], FakeEmbedder())
     metadata = collection.get()["metadatas"][0]

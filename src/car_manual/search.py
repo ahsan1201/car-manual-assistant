@@ -22,6 +22,7 @@ class Passage:
     page_end: int
     pdf_page: int
     score: float  # cosine similarity: 1 means the same direction, 0 means unrelated
+    position: int = 0  # place in the manual, counting chunks from the start
 
     @property
     def pages(self) -> str:

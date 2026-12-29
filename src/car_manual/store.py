@@ -38,6 +38,16 @@ def open_collection(folder: Path, name: str):
     return collection
 
 
+def _metadata(chunk: Chunk, position: int) -> dict:
+    return {
+        "section": chunk.section,
+        "page_start": chunk.page_start,
+        "page_end": chunk.page_end,
+        "pdf_page": chunk.pdf_page,
+        "position": position,
+    }
+
+
 def sync_chunks(collection, chunks: list[Chunk], embed, on_progress=None) -> SyncResult:
     """Add new chunks, skip unchanged ones and delete ones no longer in the manual.
 
@@ -47,9 +57,17 @@ def sync_chunks(collection, chunks: list[Chunk], embed, on_progress=None) -> Syn
     if not chunks:
         raise ValueError("No chunks to store. Refusing to empty the collection.")
 
-    stored = set(collection.get(include=[])["ids"])
+    rows = collection.get(include=["metadatas"])
+    stored = dict(zip(rows["ids"], rows["metadatas"]))
+    metadata = {chunk.id: _metadata(chunk, position) for position, chunk in enumerate(chunks)}
     new = [chunk for chunk in chunks if chunk.id not in stored]
-    stale = list(stored - {chunk.id for chunk in chunks})
+    stale = list(stored.keys() - metadata.keys())
+
+    # An edit elsewhere can shift a chunk's position. That needs no new vector.
+    moved = [id for id in metadata.keys() & stored.keys() if metadata[id] != stored[id]]
+    for start in range(0, len(moved), 1000):
+        ids = moved[start : start + 1000]
+        collection.update(ids=ids, metadatas=[metadata[id] for id in ids])
 
     for start in range(0, len(new), BATCH_SIZE):
         batch = new[start : start + BATCH_SIZE]
@@ -57,15 +75,7 @@ def sync_chunks(collection, chunks: list[Chunk], embed, on_progress=None) -> Syn
             ids=[chunk.id for chunk in batch],
             embeddings=embed([chunk.text_to_embed for chunk in batch]),
             documents=[chunk.text for chunk in batch],
-            metadatas=[
-                {
-                    "section": chunk.section,
-                    "page_start": chunk.page_start,
-                    "page_end": chunk.page_end,
-                    "pdf_page": chunk.pdf_page,
-                }
-                for chunk in batch
-            ],
+            metadatas=[metadata[chunk.id] for chunk in batch],
         )
         if on_progress:
             on_progress(start + len(batch), len(new))
