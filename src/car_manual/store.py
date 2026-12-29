@@ -10,6 +10,11 @@ from car_manual.chunk import Chunk
 
 BATCH_SIZE = 32
 
+# Chroma's index (HNSW) is a shortcut that can miss good matches: with the default of
+# 100 it skipped the spark plug table. Considering more candidates than we have chunks
+# makes the search thorough, and it still takes about a millisecond.
+SEARCH_CANDIDATES = 2000
+
 
 @dataclass(frozen=True)
 class SyncResult:
@@ -22,9 +27,15 @@ def open_collection(folder: Path, name: str):
     """Open one manual's collection, which is like a table that stores vectors."""
     client = chromadb.PersistentClient(str(folder), Settings(anonymized_telemetry=False))
     # Cosine compares the direction of two vectors, which is what carries the meaning.
-    return client.get_or_create_collection(
-        name, embedding_function=None, configuration={"hnsw": {"space": "cosine"}}
+    collection = client.get_or_create_collection(
+        name,
+        embedding_function=None,
+        configuration={"hnsw": {"space": "cosine", "ef_search": SEARCH_CANDIDATES}},
     )
+    # A collection made with an older setting keeps it, so update it here.
+    if collection.configuration["hnsw"]["ef_search"] != SEARCH_CANDIDATES:
+        collection.modify(configuration={"hnsw": {"ef_search": SEARCH_CANDIDATES}})
+    return collection
 
 
 def sync_chunks(collection, chunks: list[Chunk], embed, on_progress=None) -> SyncResult:
