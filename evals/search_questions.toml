@@ -1,0 +1,116 @@
+# Search check for a real owner's manual, which is not included.
+# Correct pages were looked up in the manual before search was run on these.
+# "pages" are the page numbers printed in the manual.
+
+[[in_manual]]
+question = "How often should I check my tire pressure?"
+pages = [577]
+
+[[in_manual]]
+question = "How do I jump start the car if the battery is dead?"
+pages = [608, 609]
+
+[[in_manual]]
+question = "How much oil does the 1.5 L engine take when I change the filter?"
+pages = [560, 635]
+
+[[in_manual]]
+question = "How should I seat a baby in the car?"
+pages = [66, 67]
+
+[[in_manual]]
+question = "Which battery goes in the key fob?"
+pages = [588]
+
+[[in_manual]]
+question = "How tight should the wheel nuts be?"
+pages = [603]
+
+[[in_manual]]
+question = "What do I do if the engine overheats?"
+pages = [613]
+
+[[in_manual]]
+question = "How do I pair my phone with Bluetooth?"
+pages = [380, 381]
+
+[[in_manual]]
+question = "What octane gas should I use?"
+pages = [25, 533, 634, 636]
+
+[[in_manual]]
+question = "How do I set the speed for adaptive cruise control?"
+pages = [474, 486]
+
+# Harder: exact codes and figures. The passage must also contain the given text.
+# These were used to improve chunking, so they are not an unbiased score.
+
+[[in_manual]]
+question = "How much oil does the 2.0 L engine take with filter?"
+pages = [560, 637]
+contains = "5.0 US qt"
+
+[[in_manual]]
+question = "What spark plugs does it use?"
+pages = [634, 636]
+contains = "DILKAR8P8SY"
+
+[[in_manual]]
+question = "DILKAR8P8SY"
+pages = [634, 636]
+contains = "DILKAR8P8SY"
+
+[[in_manual]]
+question = "What is the tire pressure for 17 inch wheels?"
+pages = [635]
+contains = "32 (220"
+
+[[in_manual]]
+question = "What does HCF-2 mean?"
+pages = [563, 635]
+contains = "HCF-2"
+
+[[in_manual]]
+question = "CR2032"
+pages = [588]
+contains = "CR2032"
+
+[[in_manual]]
+question = "What wattage is the back-up light bulb?"
+pages = [572, 634, 636]
+contains = "16W"
+
+[[in_manual]]
+question = "fuel tank size"
+pages = [25, 634, 636]
+contains = "14.8 US gal"
+
+[[in_manual]]
+question = "How much coolant does the 2.0 L engine need?"
+pages = [562, 637]
+contains = "1.34 US gal"
+
+[[in_manual]]
+question = "what is the spare tire pressure"
+pages = [635, 637]
+contains = "60 (420"
+
+# The manual has no answer to these. Ideally they score lower than the ones above.
+
+[[not_in_manual]]
+question = "What is the capital of France?"
+
+[[not_in_manual]]
+question = "How do I bake sourdough bread?"
+
+[[not_in_manual]]
+question = "How much is my car worth if I sell it today?"
+
+[[not_in_manual]]
+question = "How long does the hybrid high-voltage battery last?"
+
+[[not_in_manual]]
+question = "How do I drive in EV mode?"
+
+[[not_in_manual]]
+question = "How much oil does the hybrid engine take?"
