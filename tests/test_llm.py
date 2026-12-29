@@ -68,3 +68,12 @@ def test_real_ollama_replies_and_embeds():
     llm = LocalLLM(load_config())
     assert llm.chat("Reply with the single word: ready").text
     assert len(llm.embed(["tire pressure"])[0]) == 768
+
+
+def test_chunks_and_questions_get_different_prefixes():
+    client = FakeClient({"embeddings": [[0.1]]})
+    llm = LocalLLM(load_config(), client)
+    llm.embed_chunks(["Check the tires."])
+    assert client.request["input"] == ["search_document: Check the tires."]
+    llm.embed_question("How often?")
+    assert client.request["input"] == ["search_query: How often?"]

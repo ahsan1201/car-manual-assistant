@@ -54,6 +54,13 @@ class LocalLLM:
         response = self._call(self.client.embed, model=self.config.embed_model, input=texts)
         return [list(vector) for vector in response["embeddings"]]
 
+    # nomic-embed-text was trained with these prefixes and needs them to work well.
+    def embed_chunks(self, texts: list[str]) -> list[list[float]]:
+        return self.embed([f"search_document: {text}" for text in texts])
+
+    def embed_question(self, question: str) -> list[float]:
+        return self.embed([f"search_query: {question}"])[0]
+
     def _call(self, method, **kwargs):
         """Call Ollama, turning the two common failures into helpful messages."""
         try:
