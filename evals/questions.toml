@@ -1,0 +1,176 @@
+# 30 eval questions. Answers were read from the manual's pages before any of these
+# questions was run, and none was used to tune the assistant.
+#
+# kind   : ordinary, exact (depends on a code or a table entry) or not_in_manual
+# pages  : printed pages that state the answer
+# expect : patterns the answer must contain, ignoring case; "a|b" accepts either
+
+[[question]]
+kind = "ordinary"
+text = "How long does the battery in the key remote usually last?"
+pages = [169]
+expect = ["(two|2) years"]
+
+[[question]]
+kind = "ordinary"
+text = "What is the most weight I can carry in the car, including passengers?"
+pages = [407, 408]
+expect = ["850"]
+
+[[question]]
+kind = "ordinary"
+text = "How powerful a device can I plug into the 12 volt socket?"
+pages = [231]
+expect = ["180"]
+
+[[question]]
+kind = "ordinary"
+text = "How long do the power windows still work after I turn the car off?"
+pages = [187]
+expect = ["(ten|10) minutes"]
+
+[[question]]
+kind = "ordinary"
+text = "How old can tires get before they must be replaced, even if they look fine?"
+pages = [582]
+expect = ["(ten|10) years"]
+
+[[question]]
+kind = "ordinary"
+text = "Do tire chains go on the front or the back wheels?"
+pages = [585]
+expect = ["front"]
+
+[[question]]
+kind = "ordinary"
+text = "What should I do if the check engine light is blinking?"
+pages = [87, 616]
+expect = ["park|stop|safe place", "(ten|10) minutes"]
+
+[[question]]
+kind = "ordinary"
+text = "How do I shut off the engine in an emergency while driving?"
+pages = [607]
+expect = ["(two|2) seconds|(three|3) times"]
+
+[[question]]
+kind = "ordinary"
+text = "How do I stop my kids from opening the back doors from the inside?"
+pages = [31, 179]
+expect = ["lever|childproof"]
+
+[[question]]
+kind = "ordinary"
+text = "How can someone open the trunk from inside it?"
+pages = [183]
+expect = ["release lever", "arrow|slid"]
+
+[[question]]
+kind = "ordinary"
+text = "How do I fold down the back seats?"
+pages = [216]
+expect = ["shoulder belt", "release lever"]
+
+[[question]]
+kind = "ordinary"
+text = "What should I do if I have to drive with the trunk open?"
+pages = [78]
+expect = ["windows", "fresh air"]
+
+[[question]]
+kind = "ordinary"
+text = "Can I put vinegar and water in the windshield washer tank?"
+pages = [565]
+expect = ["damage|do not|should not|cannot"]
+
+[[question]]
+kind = "ordinary"
+text = "If the engine doesn't start, how long should I wait before trying again?"
+pages = [415]
+expect = ["30 seconds"]
+
+[[question]]
+kind = "ordinary"
+text = "Until what age should children ride in the back seat?"
+pages = [13, 34, 53, 64, 76]
+expect = ["12|13|twelve|thirteen"]
+
+[[question]]
+kind = "ordinary"
+text = "How do I put all the system settings back to factory defaults?"
+pages = [371]
+expect = ["Factory Data Reset"]
+
+[[question]]
+kind = "ordinary"
+text = "Which battery cable should I disconnect first?"
+pages = [587]
+expect = ["negative"]
+
+[[question]]
+kind = "ordinary"
+text = "How do I turn off auto idle stop?"
+pages = [438]
+expect = ["button"]
+
+[[question]]
+kind = "ordinary"
+text = "The fuel door won't unlock. How do I open it?"
+pages = [28, 629]
+expect = ["trunk", "release handle"]
+
+[[question]]
+kind = "ordinary"
+text = "What is the best way to have the car towed?"
+pages = [628]
+expect = ["flat ?bed|back of a truck"]
+
+[[question]]
+kind = "exact"
+text = "Which fuse number protects the horn?"
+pages = [623]
+expect = ['\b28\b']
+
+[[question]]
+kind = "exact"
+text = "What type of refrigerant does the air conditioning use?"
+pages = [634, 636]
+expect = ["1234yf"]
+
+[[question]]
+kind = "exact"
+text = "Can I use DOT 4 brake fluid?"
+pages = [564]
+expect = ["temporar"]
+
+[[question]]
+kind = "exact"
+text = "What is ATF-Type 2.0 used for?"
+pages = [563, 637]
+expect = ["automatic transmission"]
+
+[[question]]
+kind = "exact"
+text = "Which tire chains fit 225/50R17 tires?"
+pages = [585]
+expect = ["SC1036"]
+
+[[question]]
+kind = "not_in_manual"
+text = "How fast does the car go from 0 to 60 mph?"
+
+[[question]]
+kind = "not_in_manual"
+text = "How do I replace the brake pads myself?"
+
+[[question]]
+kind = "not_in_manual"
+text = "How much does a replacement key cost?"
+
+[[question]]
+kind = "not_in_manual"
+text = "How far can I drive on electric power only?"
+
+[[question]]
+kind = "not_in_manual"
+text = "How long does the hybrid battery take to charge?"
