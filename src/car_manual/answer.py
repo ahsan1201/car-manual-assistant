@@ -44,6 +44,10 @@ class Answer:
     cited: list[int] = field(default_factory=list)  # which of them the answer cites, from 1
     declined: str = ""  # why there is no answer; empty when there is one
 
+    @property
+    def best_score(self) -> float | None:
+        return max((passage.score for passage in self.passages), default=None)
+
 
 def build_prompt(question: str, passages: list[Passage], info: ManualInfo) -> tuple[str, str]:
     """Return the system message (the rules) and the user message (passages + question)."""
