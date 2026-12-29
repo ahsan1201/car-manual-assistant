@@ -1,11 +1,11 @@
 """Step 2 of preparing the manual: group blocks into chunks for searching.
 
 Rules, in order of importance:
-1. A chunk never mixes two sections, or figures for two different engines.
-2. A chunk holds about chunk_tokens tokens, and prefers to end at a minor heading.
+1. A chunk covers one topic: it never mixes two headings, or two different engines.
+2. A chunk holds at most about chunk_tokens tokens. Short topics make short chunks.
 3. If a passage with a warning has to be split, every piece keeps the warning.
 4. A chunk covers at most two pages, so a citation points somewhere useful.
-5. The next chunk in the same section repeats the last overlap_tokens or so.
+5. The next chunk on the same topic repeats the last overlap_tokens or so.
 """
 
 import hashlib
@@ -65,14 +65,14 @@ def _pack_section(blocks: list[Block], limit: int, overlap: int) -> list[list[Bl
             finished.append(current)
             current, is_new = _tail(current, overlap), False
 
-    previous_topic = None
     for (topic, page), group in groupby(blocks, key=lambda block: (block.topic, block.page)):
         passage = [piece for block in group for piece in _split_long(block, limit)]
-        at_heading = topic != previous_topic and _size(current) >= limit / 2
         too_many_pages = bool(current) and page - current[0].page >= MAX_PAGES
-        if at_heading or too_many_pages or _size(current) + _size(passage) > limit:
+        if current and current[-1].topic != topic:
             finish()
-        previous_topic = topic
+            current = []  # a new topic starts clean, without overlap from the last one
+        elif too_many_pages or _size(current) + _size(passage) > limit:
+            finish()
 
         if _size(current) + _size(passage) <= limit:
             current, is_new = current + passage, True

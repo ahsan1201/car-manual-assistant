@@ -50,3 +50,9 @@ def test_id_changes_with_content_page_or_section():
         replace(chunk, section="Oil"),
     ]
     assert len({chunk.id, *(other.id for other in others)}) == 4
+
+
+def test_a_new_topic_starts_clean():
+    blocks = [block("Back-up light: 16 W", topic="Light Bulbs"), block("Front: 32 psi", topic="Tire")]
+    chunks = make_chunks(blocks, 400, 50)
+    assert [c.text for c in chunks] == ["[Light Bulbs]\nBack-up light: 16 W", "[Tire]\nFront: 32 psi"]
