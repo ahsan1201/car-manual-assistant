@@ -1,0 +1,9 @@
+[server]
+address = "localhost"       # only this computer can open the page
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false    # send nothing to Streamlit
+
+[client]
+toolbarMode = "viewer"     # hide the button that publishes the page to the cloud

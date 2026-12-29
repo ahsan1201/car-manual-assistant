@@ -11,6 +11,7 @@ dependencies = [
     "chromadb>=1.5,<2",
     "ollama>=0.6,<0.7",
     "pymupdf>=1.26,<3",
+    "streamlit>=1.50,<2",
 ]
 
 [project.optional-dependencies]
