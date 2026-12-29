@@ -182,25 +182,32 @@ class Headings:
         self.names = ["", "", "", ""]
         self.models = ""          # "1.5 L engine models", when it covers a whole section
         self.topic_models = ""    # the same, but only until the next heading or page
+        self.next_models = ""     # a label printed just above a main heading
 
     def enter_chapter(self, chapter: str) -> None:
         if chapter != self.chapter:
             self.chapter = chapter
             self.names = ["", "", "", ""]
-            self.models = self.topic_models = ""
+            self.models = self.topic_models = self.next_models = ""
 
     def enter(self, level: int, text: str) -> None:
         self.topic_models = ""
         if level <= 2:
-            self.models = ""
+            self.models, self.next_models = self.next_models, ""
         self.names[level - 1] = text
         for deeper in range(level, 4):
             self.names[deeper] = ""
 
-    def enter_models(self, label: str, covers_headings: bool) -> None:
-        """Note which models the next text is for, so figures are never mixed up."""
+    def enter_models(self, label: str, next_level: int) -> None:
+        """Note which models the next text is for, so figures are never mixed up.
+
+        next_level is the level of the heading right below the label, or 0 if it
+        sits above ordinary text.
+        """
         label = "" if label == "All models" else label
-        if covers_headings:
+        if 1 <= next_level <= 2:
+            self.next_models = label
+        elif next_level:
             self.models, self.topic_models = label, ""
             self.names[2:] = ["", ""]
         else:
@@ -250,13 +257,10 @@ def _read_page(page, lines: list[Line], headings: Headings, number: int, pdf_pag
             else:
                 if title and title.label:
                     following = groups[position + 1][0] if position + 1 < len(groups) else None
-                    covers = (
-                        not group
-                        and following is not None
-                        and following.level >= 3
-                        and following.y0 - title.y1 < 25
+                    is_above_heading = (
+                        not group and following is not None and following.y0 - title.y1 < 25
                     )
-                    headings.enter_models(title.text, covers)
+                    headings.enter_models(title.text, following.level if is_above_heading else 0)
                 elif title:
                     headings.enter(title.level, title.text)
                 zones.append(

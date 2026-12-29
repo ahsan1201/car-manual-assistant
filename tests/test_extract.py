@@ -45,3 +45,8 @@ def test_figures_stay_with_the_right_model(blocks):
     assert find(blocks, "35 psi").section[-1] == "City models"
     assert find(blocks, "38 psi").section[-1] == "Touring models"
     assert find(blocks, "3.6 US qt").section[-1] == "City models"
+
+
+def test_label_above_a_main_heading_covers_that_section(blocks):
+    assert find(blocks, "cannot tow").topic == "City models"
+    assert find(blocks, "1,500 lbs").section[-2:] == ("Towing a Trailer", "Touring models")

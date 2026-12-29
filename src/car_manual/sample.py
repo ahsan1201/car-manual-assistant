@@ -19,7 +19,7 @@ PAGES = [
         ("title", "Contents"),
         *[("body", f"{name} {'.' * 30} {page}") for name, page in [
             ("Seat Belts", 2), ("Starting the Vehicle", 3), ("Checking Tires", 4),
-            ("If a Tire Goes Flat", 5), ("Specifications", 6)]],
+            ("If a Tire Goes Flat", 5), ("Specifications", 6), ("Towing", 8)]],
     ]),
     ("Safe Driving", "Seat Belts > Fastening a Seat Belt", [
         ("title", "Seat Belts"),
@@ -84,6 +84,14 @@ PAGES = [
         ("body", "Front: 38 psi. Rear: 36 psi."),
         ("minor", "Engine Oil"),
         ("body", "Type: 0W-20. Capacity with filter: 4.4 US qt."),
+    ]),
+    ("Towing", "Towing > Towing a Trailer", [
+        ("title", "Towing"),
+        ("label", "City models"),
+        ("body", "This vehicle cannot tow a trailer."),
+        ("label", "Touring models"),
+        ("heading", "Towing a Trailer"),
+        ("body", "The trailer and its load must weigh less than 1,500 lbs."),
     ]),
 ]
 
