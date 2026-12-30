@@ -14,3 +14,7 @@ overlap_tokens = 50
 [search]                           # used from milestone 3
 top_k = 5
 min_score = 0.6                    # rejects off-topic questions; see evals/check_search.py
+
+[tips]                             # used from milestone 7
+drafts_per_batch = 30
+tip_chapters = ["Safe Driving", "Controls", "Driving", "Maintenance", "Handling the Unexpected"]

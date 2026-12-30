@@ -49,12 +49,12 @@ def score(question: Question, passages: list[Passage], answer: Answer, covers: s
 def stray_numbers(question: str, answer: Answer, covers: str) -> tuple[str, ...]:
     """Numbers the model did not get from the passages, the question or its instructions."""
     given = [question, covers, *(f"{p.section}\n{p.text}" for p in answer.passages)]
-    allowed = _numbers("\n".join(given))
+    allowed = numbers_in("\n".join(given))
     text = STEP_NUMBER.sub("", CITATION.sub("", answer.text))
-    return tuple(sorted(_numbers(text) - allowed))
+    return tuple(sorted(numbers_in(text) - allowed))
 
 
-def _numbers(text: str) -> set[str]:
+def numbers_in(text: str) -> set[str]:
     """Every number, so that "two" equals "2" and "1,000" equals "1000"."""
     words = {str(WORDS.index(w)) for w in re.findall(r"[a-z]+", text.lower()) if w in WORDS}
     return words | {number.replace(",", "") for number in NUMBER.findall(text)}

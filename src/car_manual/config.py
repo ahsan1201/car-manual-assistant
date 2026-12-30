@@ -20,6 +20,8 @@ class Config:
     overlap_tokens: int
     top_k: int
     min_score: float
+    drafts_per_batch: int
+    tip_chapters: list[str]
 
     def __post_init__(self) -> None:
         # An overlap as big as the chunk would never move forward through the text.
@@ -32,4 +34,6 @@ class Config:
 def load_config(path: Path = CONFIG_PATH) -> Config:
     with open(path, "rb") as f:
         sections = tomllib.load(f)
-    return Config(**sections["ollama"], **sections["chunking"], **sections["search"])
+    return Config(
+        **sections["ollama"], **sections["chunking"], **sections["search"], **sections["tips"]
+    )
