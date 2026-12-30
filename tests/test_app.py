@@ -25,7 +25,7 @@ def page(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
     monkeypatch.setattr(manual_info, "load_manual_info", lambda sample: SAMPLE_INFO)
     monkeypatch.setattr(store, "open_collection", lambda *args: None)
-    return AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=20)
+    return AppTest.from_file(str(PROJECT_ROOT / "views" / "chat.py"), default_timeout=20)
 
 
 def reply_with(monkeypatch, result):
