@@ -10,6 +10,11 @@ LangChain or LlamaIndex, so every step is visible in the code.
 - **Daily tip:** a local LLM drafts tips from the manual, a person approves each one, and one
   approved tip a day can be emailed. Nothing is emailed without approval.
 
+![Demo: a flat tire question answered with page numbers and its source, then a sunroof question declined](docs/demo.gif)
+
+*Recorded with the invented sample manual. Typing and waiting are sped up; the times under each
+answer are real.*
+
 ## How it works
 
 ```mermaid
